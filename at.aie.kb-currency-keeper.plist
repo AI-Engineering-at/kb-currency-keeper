@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>at.aie.kb-currency-keeper</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/env</string>
+        <string>python3</string>
+        <string>/Users/mackbook/code-aie/kb-currency-keeper/src/kb_currency_keeper.py</string>
+        <string>--cron</string>
+        <string>--markdown</string>
+        <string>--output</string>
+        <string>/Users/mackbook/kb/reconciliation/currency-daily.md</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+
+    <!-- Täglich 05:00 — nach kb-lint (04:00), read-only Default (kein --fix).
+         --cron → Exit 0 wenn Report erzeugt (Findings != Prozess-Fehler).
+         Tier-1-Auto-Fixes bleiben opt-in/manuell bis 90d-Audit-Schwelle
+         (auto-remediation-controller-Doktrin). -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>5</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/mackbook/.kb-currency-keeper/kb-currency-keeper.stdout.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/mackbook/.kb-currency-keeper/kb-currency-keeper.stderr.log</string>
+</dict>
+</plist>
